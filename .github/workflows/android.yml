@@ -26,6 +26,7 @@ jobs:
       - name: Add Android
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android  --legacy-peer-deps
+        npx cap init "Sky Jump" com.stivanasiro.skyjump --web-dir=dist
           npx cap add android || true
           npx cap sync android
       - name: Prepare keystore
