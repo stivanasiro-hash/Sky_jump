@@ -1,0 +1,6 @@
+{
+  "name": "Sky Jump",
+  "description": "An addictive arcade sky-hopping game where a cute character bounces from cloud to cloud, collects coins, and avoids falling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
