@@ -18,12 +18,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Install dependencies
-        run: npm install
+        
+    run: npm install --legacy-peer-deps
+        
       - name: Build web
         run: npm run build
       - name: Add Android
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android  --legacy-peer-deps
           npx cap add android || true
           npx cap sync android
       - name: Prepare keystore
