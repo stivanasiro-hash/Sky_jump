@@ -23,7 +23,8 @@ jobs:
       - run: npm install --legacy-peer-deps
       - run: npm run build
       - run: npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-      - run: npx cap init SkyJump com.skyjump.game --web-dir=dist || true
+      - run: rm -f capacitor.config.ts
+      - run: echo '{"appId":"com.skyjump.game","appName":"SkyJump","webDir":"dist"}' > capacitor.config.json
       - run: npx cap add android
       - run: npx cap sync android
       - run: chmod +x android/gradlew
