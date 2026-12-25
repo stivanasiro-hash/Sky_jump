@@ -45,6 +45,7 @@ jobs:
             git commit -m "Add encrypted keystore"
             git push
           fi
+          keytool -export -rfc -keystore release.keystore -alias skyjump -file upload_certificate.pem -storepass "$PW"
       - name: Build APK and AAB
         run: |
           cd android
@@ -63,3 +64,4 @@ jobs:
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/bundle/release/app-release.aab
+            upload_certificate.pem
