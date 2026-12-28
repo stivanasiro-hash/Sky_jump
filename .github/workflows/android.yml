@@ -29,7 +29,9 @@ jobs:
           npx cap add android || true
           npx cap sync android
           sed -i 's/minSdkVersion = 23/minSdkVersion = 24/' android/variables.gradle
-          sed -i 's/versionCode 1/versionCode 3/' android/app/build.gradle
+          sed -i 's/compileSdkVersion = 35/compileSdkVersion = 36/' android/variables.gradle
+sed -i 's/targetSdkVersion = 35/targetSdkVersion = 36/' android/variables.gradle
+          sed -i 's/versionCode 1/versionCode 4/' android/app/build.gradle
       - name: Prepare keystore
         env:
           PW: ${{ secrets.KEYSTORE_PASSWORD }}
